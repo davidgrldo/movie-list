@@ -2,8 +2,10 @@ import React from 'react';
 import { render } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+jest.mock('./components/PlayingNow', () => () => null);
+
+test('renders the movie list page', () => {
   const { getByText } = render(<App />);
-  const linkElement = getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(getByText('Playing Now')).toBeInTheDocument();
+  expect(getByText('Genre')).toBeInTheDocument();
 });

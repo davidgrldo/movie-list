@@ -5,18 +5,15 @@ import moment from 'moment';
 
 function MovieDetails(props){
     const [data, setData] = useState({});
-
-    const getMovie = async() => {
-        fetch(`${API_URL}/${props.match.params.id}${API_KEY}`)
-        .then((response) => response.json())
-        .then((res) => {
-            setData(res)
-        });
-    };
+    const id = props.match.params.id;
 
     useEffect(() => {
-        getMovie();
-    }, []);
+        fetch(`${API_URL}/${id}${API_KEY}`)
+            .then((response) => response.json())
+            .then((res) => {
+                setData(res);
+            });
+    }, [id]);
 
     return (
         <div className="container mx-auto py-20 px-20 flex">
@@ -36,7 +33,7 @@ function MovieDetails(props){
 
                 <p className="mt-5 leading-text-gray-700 font-semibold">{data.overview}</p>
                 <button className="mt-5 bg-orange-500 px-4 py-2 rounded-full w-56 hover:bg-orang-400">
-                    <i class="lni lni-video"></i>Trailer
+                    <i className="lni lni-video"></i>Trailer
                 </button>
             </div>
         </div>
